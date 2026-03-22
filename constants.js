@@ -1,3 +1,3 @@
 module.exports = {
-  JWT_TEST: "test",
+  JWT_TEST: process.env.JWT_TEST,
 };

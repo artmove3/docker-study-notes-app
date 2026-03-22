@@ -1,3 +1,6 @@
+// читает файл .env, достает оттуда переменные и кладет в process.env
+require("dotenv").config();
+
 const express = require("express");
 const chalk = require("chalk");
 const path = require("path");
@@ -207,12 +210,9 @@ app.delete("/:id", async (req, res) => {
 });
 // подключаем через MongoDB Atlas, выбираем кластер, нажимаем Connect, оттуда копируем строчку для первого параметра
 // только после подключения к DB запускаем приложение
-mongoose
-  .connect(
-    "mongodb+srv://artmove3_db_user:vtcQgZq2AYe5rURJ@cluster0.3tqzmmo.mongodb.net/notes?appName=Cluster0",
-  )
-  .then(() => {
-    app.listen(port, () => {
-      console.log(chalk.green(`server has been started on port ${port}...`));
-    });
+// секрет спрятан в файле .env
+mongoose.connect(process.env.MONGODB_CONNECTION_STRING).then(() => {
+  app.listen(port, () => {
+    console.log(chalk.green(`server has been started on port ${port}...`));
   });
+});
